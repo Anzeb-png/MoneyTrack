@@ -1,0 +1,19 @@
+<div class="filter-bar">
+  <button
+    [class.active]="selectedFilter === 'all'"
+    (click)="changeFilter('all')">
+    All
+  </button>
+
+  <button
+    [class.active]="selectedFilter === 'income'"
+    (click)="changeFilter('income')">
+    Income
+  </button>
+
+  <button
+    [class.active]="selectedFilter === 'expense'"
+    (click)="changeFilter('expense')">
+    Expenses
+  </button>
+</div>

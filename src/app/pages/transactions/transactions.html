@@ -1,0 +1,76 @@
+
+<div class="transactions-page">
+
+  <a routerLink="/dashboard" class="back-to-dashboard">
+    ← Back to Dashboard
+  </a>
+
+  <header class="page-heading">
+    <div>
+      <h1>Transactions</h1>
+      <p>Manage and track all your income and expenses.</p>
+    </div>
+    <span class="transaction-count">3 Transactions</span>
+  </header>
+
+  <section class="transaction-summary">
+    <div class="summary-card">
+      <p>Total Income</p>
+      <h2 class="income">€2,000.00</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Total Expenses</p>
+      <h2 class="expense">€130.00</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Net Balance</p>
+      <h2>€1,870.00</h2>
+    </div>
+  </section>
+
+  <section class="transaction-panel">
+    <div class="panel-heading">
+      <h2>All Transactions</h2>
+      <span>Recent activity</span>
+    </div>
+
+    <app-filter-bar
+      (filterChange)="onFilterChange($event)">
+    </app-filter-bar>
+
+    @if (selectedFilter === 'all' || selectedFilter === 'income') {
+      <div class="transaction-row">
+        <div class="transaction-icon income-bg">S</div>
+        <div class="transaction-details">
+          <strong>Salary</strong>
+          <small>Income · Today</small>
+        </div>
+        <strong class="income">+€2,000.00</strong>
+      </div>
+    }
+
+    @if (selectedFilter === 'all' || selectedFilter === 'expense') {
+      <div class="transaction-row">
+        <div class="transaction-icon expense-bg">G</div>
+        <div class="transaction-details">
+          <strong>Groceries</strong>
+          <small>Food · Yesterday</small>
+        </div>
+        <strong class="expense">-€85.00</strong>
+      </div>
+
+      <div class="transaction-row">
+        <div class="transaction-icon expense-bg">E</div>
+        <div class="transaction-details">
+          <strong>Entertainment</strong>
+          <small>Leisure · Yesterday</small>
+        </div>
+        <strong class="expense">-€45.00</strong>
+      </div>
+    }
+
+  </section>
+
+</div>

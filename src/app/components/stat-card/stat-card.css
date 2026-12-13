@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.stat-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 11px;
+  padding: 22px;
+  transition: border-color 0.2s;
+}
+
+.stat-card:hover {
+  border-color: #27c878;
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #929292;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.stat-icon {
+  color: #27c878;
+  font-size: 20px;
+}
+
+.stat-card h2 {
+  color: #f5f5f5;
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.stat-card small {
+  color: #777;
+  font-size: 11px;
+}

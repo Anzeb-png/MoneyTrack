@@ -1,0 +1,13 @@
+<div class="transaction-list">
+  @for (transaction of transactions; track transaction.id) {
+    <app-transaction-item
+      [title]="transaction.title"
+      [category]="transaction.category"
+      [amount]="transaction.amount"
+      [type]="transaction.type"
+      [date]="transaction.date">
+    </app-transaction-item>
+  } @empty {
+    <p class="empty-message">No transactions yet.</p>
+  }
+</div>

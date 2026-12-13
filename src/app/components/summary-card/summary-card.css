@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.summary-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 11px;
+  padding: 25px;
+  transition: border-color 0.2s;
+}
+
+.summary-card:hover {
+  border-color: #444;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #929292;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.card-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #202020;
+  border-radius: 8px;
+  color: #27c878;
+  font-size: 17px;
+}
+
+.summary-card h2 {
+  color: #f5f5f5;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.summary-card small {
+  color: #777;
+  font-size: 11px;
+}
+
+.income {
+  color: #27c878 !important;
+}
+
+.expense {
+  color: #ff6868 !important;
+}

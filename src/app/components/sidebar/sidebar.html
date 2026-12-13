@@ -1,0 +1,46 @@
+
+<aside class="sidebar">
+  <a routerLink="/dashboard" class="sidebar-logo">
+    <span class="logo-icon">MT</span>
+    <span>MoneyTrack</span>
+  </a>
+
+  <nav class="sidebar-nav">
+    <p class="nav-label">MAIN MENU</p>
+
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+      <fa-icon [icon]="faHouse"></fa-icon>
+      <span>Dashboard</span>
+    </a>
+
+    <a routerLink="/transactions" routerLinkActive="active" class="nav-link">
+      <fa-icon [icon]="faArrowRightArrowLeft"></fa-icon>
+      <span>Transactions</span>
+    </a>
+
+    <a routerLink="/statistics" routerLinkActive="active" class="nav-link">
+      <fa-icon [icon]="faChartColumn"></fa-icon>
+      <span>Statistics</span>
+    </a>
+
+    <p class="nav-label">PREFERENCES</p>
+
+    <a routerLink="/dashboard" class="nav-link">
+      <fa-icon [icon]="faWallet"></fa-icon>
+      <span>Budgets</span>
+    </a>
+
+    <a routerLink="/dashboard" class="nav-link">
+      <fa-icon [icon]="faGear"></fa-icon>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span class="profile-avatar">U</span>
+    <div>
+      <strong>User</strong>
+      <small>Personal Account</small>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,99 @@
+
+<div class="statistics-page">
+
+  <a routerLink="/dashboard" class="back-to-dashboard">
+    ← Back to Dashboard
+  </a>
+
+  <div class="page-heading">
+    <div>
+      <h1>Statistics</h1>
+      <p>Analyze your financial activity.</p>
+    </div>
+    <span class="period">Last 6 months</span>
+  </div>
+
+  <section class="stats-grid">
+
+    <app-stat-card
+      title="Total Income"
+      value="€12,450.00"
+      description="Across all categories"
+      icon="↗">
+    </app-stat-card>
+
+    <app-stat-card
+      title="Total Expenses"
+      value="€4,280.00"
+      description="Across all categories"
+      icon="↘">
+    </app-stat-card>
+
+    <app-stat-card
+      title="Net Savings"
+      value="€8,170.00"
+      description="Income minus expenses"
+      icon="€">
+    </app-stat-card>
+
+  </section>
+
+  <section class="stats-panel">
+    <h2>Monthly Activity</h2>
+    <p>Income vs Expenses</p>
+
+    <div class="activity-row">
+      <span>July</span>
+      <div class="activity-bars">
+        <div class="activity-income" style="width: 85%"></div>
+        <div class="activity-expense" style="width: 35%"></div>
+      </div>
+    </div>
+
+    <div class="activity-row">
+      <span>August</span>
+      <div class="activity-bars">
+        <div class="activity-income" style="width: 70%"></div>
+        <div class="activity-expense" style="width: 45%"></div>
+      </div>
+    </div>
+
+    <div class="activity-row">
+      <span>September</span>
+      <div class="activity-bars">
+        <div class="activity-income" style="width: 95%"></div>
+        <div class="activity-expense" style="width: 40%"></div>
+      </div>
+    </div>
+
+    <div class="activity-row">
+      <span>October</span>
+      <div class="activity-bars">
+        <div class="activity-income" style="width: 75%"></div>
+        <div class="activity-expense" style="width: 55%"></div>
+      </div>
+    </div>
+
+    <div class="activity-row">
+      <span>November</span>
+      <div class="activity-bars">
+        <div class="activity-income" style="width: 90%"></div>
+        <div class="activity-expense" style="width: 30%"></div>
+      </div>
+    </div>
+
+    <div class="activity-row">
+      <span>December</span>
+      <div class="activity-bars">
+        <div class="activity-income" style="width: 80%"></div>
+        <div class="activity-expense" style="width: 50%"></div>
+      </div>
+    </div>
+
+    <div class="chart-legend">
+      <span><i class="legend-income"></i> Income</span>
+      <span><i class="legend-expense"></i> Expenses</span>
+    </div>
+  </section>
+
+</div>

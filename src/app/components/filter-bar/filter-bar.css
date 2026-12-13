@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-bar button {
+  padding: 9px 16px;
+  border: 1px solid #292929;
+  border-radius: 7px;
+  background: #151515;
+  color: #999;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-bar button:hover {
+  border-color: #27c878;
+  color: #fff;
+}
+
+.filter-bar button.active {
+  background: #27c878;
+  border-color: #27c878;
+  color: #080808;
+  font-weight: 600;
+}

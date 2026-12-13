@@ -1,0 +1,10 @@
+.transaction-list {
+  width: 100%;
+}
+
+.empty-message {
+  color: #777;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 13px;
+}

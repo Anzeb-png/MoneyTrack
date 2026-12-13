@@ -1,0 +1,13 @@
+<div class="summary-card">
+  <div class="card-top">
+    <span>{{ title }}</span>
+    <span class="card-icon">{{ icon }}</span>
+  </div>
+
+  <h2 [class.income]="valueClass === 'income'"
+      [class.expense]="valueClass === 'expense'">
+    €{{ amount | number:'1.2-2' }}
+  </h2>
+
+  <small>{{ description }}</small>
+</div>

@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.transaction-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.transaction-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #202020;
+  color: #ff6868;
+  font-size: 18px;
+}
+
+.transaction-icon.income {
+  color: #27c878;
+}
+
+.transaction-info h4 {
+  color: #f5f5f5;
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+.transaction-info span {
+  color: #777;
+  font-size: 11px;
+}
+
+.transaction-item strong {
+  font-size: 13px;
+}
+
+.income {
+  color: #27c878;
+}
+
+.expense {
+  color: #ff6868;
+}

@@ -1,0 +1,246 @@
+
+<div class="app-container">
+
+  <app-sidebar></app-sidebar>
+
+  <div class="main-content">
+
+    <app-header
+      title="Dashboard"
+      subtitle="Welcome back! Here's your financial overview.">
+    </app-header>
+
+    <main class="dashboard">
+
+      <section class="welcome-section">
+        <div>
+          <h1>Welcome back!</h1>
+          <p>Here's what's happening with your money.</p>
+        </div>
+
+        <button mat-flat-button
+                class="add-button"
+                (click)="openTransactionForm()">
+          + Add Transaction
+        </button>
+      </section>
+
+      <!-- SUMMARY CARDS -->
+      <section class="summary-cards">
+
+        <app-summary-card
+          title="Total Balance"
+          [amount]="totalBalance"
+          description="Your current balance"
+          icon="€">
+        </app-summary-card>
+
+        <app-summary-card
+          title="Total Income"
+          [amount]="totalIncome"
+          description="Total money received"
+          icon="↗"
+          valueClass="income">
+        </app-summary-card>
+
+        <app-summary-card
+          title="Total Expenses"
+          [amount]="totalExpenses"
+          description="Total money spent"
+          icon="↘"
+          valueClass="expense">
+        </app-summary-card>
+
+      </section>
+
+      <!-- OVERVIEW -->
+      <section class="overview-grid">
+
+        <div class="dashboard-card monthly-overview">
+
+          <div class="section-heading">
+            <div>
+              <h2>Monthly Overview</h2>
+              <p>Your financial activity</p>
+            </div>
+
+            <span class="period-label">Last 6 months</span>
+          </div>
+
+          <div class="chart">
+
+            <div class="chart-bar-group">
+              <div class="bar" style="height: 45%"></div>
+              <small>July</small>
+            </div>
+
+            <div class="chart-bar-group">
+              <div class="bar" style="height: 65%"></div>
+              <small>August</small>
+            </div>
+
+            <div class="chart-bar-group">
+              <div class="bar" style="height: 50%"></div>
+              <small>September</small>
+            </div>
+
+            <div class="chart-bar-group">
+              <div class="bar" style="height: 80%"></div>
+              <small>October</small>
+            </div>
+
+            <div class="chart-bar-group">
+              <div class="bar" style="height: 60%"></div>
+              <small>November</small>
+            </div>
+
+            <div class="chart-bar-group">
+              <div class="bar active" style="height: 90%"></div>
+              <small>December</small>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RECENT TRANSACTIONS -->
+        <div class="dashboard-card recent-transactions">
+
+          <div class="section-heading">
+            <div>
+              <h2>Recent Transactions</h2>
+              <p>Your latest activity</p>
+            </div>
+
+            <a routerLink="/transactions" class="view-all">
+              View all
+            </a>
+          </div>
+
+          <app-transaction-list
+            [transactions]="transactions().slice(0, 5)">
+          </app-transaction-list>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER COMPONENT -->
+  <app-footer></app-footer>
+
+  <!-- ADD TRANSACTION MODAL -->
+  @if (showTransactionForm()) {
+
+    <div class="modal-overlay">
+
+      <div class="transaction-modal">
+
+        <div class="modal-heading">
+          <div>
+            <h2>Add Transaction</h2>
+            <p>Enter the details of your transaction.</p>
+          </div>
+
+          <button mat-icon-button
+                  class="close-button"
+                  (click)="closeTransactionForm()">
+            ×
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>Transaction Type</label>
+
+          <div class="type-buttons">
+
+            <button mat-button
+                    [class.selected]="transactionType() === 'expense'"
+                    (click)="transactionType.set('expense')">
+              Expense
+            </button>
+
+            <button mat-button
+                    [class.selected]="transactionType() === 'income'"
+                    (click)="transactionType.set('income')">
+              Income
+            </button>
+
+          </div>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Title</mat-label>
+
+            <input
+              matInput
+              type="text"
+              placeholder="e.g. Groceries"
+              [value]="transactionTitle()"
+              (input)="transactionTitle.set($any($event.target).value)">
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Category</mat-label>
+
+            <mat-select
+              [value]="transactionCategory()"
+              (selectionChange)="transactionCategory.set($event.value)">
+
+              <mat-option value="Other">Other</mat-option>
+              <mat-option value="Food">Food</mat-option>
+              <mat-option value="Transport">Transport</mat-option>
+              <mat-option value="Shopping">Shopping</mat-option>
+              <mat-option value="Entertainment">Entertainment</mat-option>
+              <mat-option value="Salary">Salary</mat-option>
+              <mat-option value="Housing">Housing</mat-option>
+
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Amount (€)</mat-label>
+
+            <input
+              matInput
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="0.00"
+              [value]="transactionAmount() ?? ''"
+              (input)="transactionAmount.set(
+                $any($event.target).value === ''
+                  ? null
+                  : $any($event.target).valueAsNumber
+              )">
+          </mat-form-field>
+        </div>
+
+        <div class="modal-actions">
+
+          <button mat-button
+                  class="cancel-button"
+                  (click)="closeTransactionForm()">
+            Cancel
+          </button>
+
+          <button mat-flat-button
+                  class="save-button"
+                  (click)="addTransaction()">
+            Save Transaction
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  }
+
+</div>

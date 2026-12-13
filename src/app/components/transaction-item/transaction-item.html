@@ -1,0 +1,17 @@
+<div class="transaction-item">
+  <div class="transaction-info">
+    <div class="transaction-icon" [class.income]="type === 'income'">
+      {{ type === 'income' ? '↗' : '↘' }}
+    </div>
+
+    <div>
+      <h4>{{ title }}</h4>
+      <span>{{ category }} · {{ date }}</span>
+    </div>
+  </div>
+
+  <strong [class.income]="type === 'income'"
+          [class.expense]="type === 'expense'">
+    {{ type === 'income' ? '+' : '-' }}€{{ amount | number:'1.2-2' }}
+  </strong>
+</div>
